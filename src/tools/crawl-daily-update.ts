@@ -30,7 +30,7 @@ async function getPlayersFromLeaderboardCrawlWithParser() {
 			const page = htmlParse(pageRaw);
 
 			const playerListContainer = page.querySelector(
-				".ranking-page-table > tbody",
+				".ranking-page-grid--daily-challenge",
 			);
 
 			const playersPerPage: typeof allDailyPlayers = [];
@@ -40,9 +40,15 @@ async function getPlayersFromLeaderboardCrawlWithParser() {
 			}
 
 			// Get data by querying inside the container
-			const playerRows = playerListContainer.querySelectorAll("tr");
+			const playerRows = playerListContainer.querySelectorAll(
+				".ranking-page-grid-item",
+			);
 
 			playerRows.forEach((row) => {
+				if (row.classList.contains("ranking-page-grid-item--header")) {
+					return;
+				}
+
 				// Try to get player id & name
 				const retrievedId = parseInt(
 					row
